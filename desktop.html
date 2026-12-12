@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أحمد الخولي | مطور برمجيات ومواقع وتطبيقات Desktop</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .thumb-active {
+      outline: 3px solid #4f46e5;
+      outline-offset: 2px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-3 text-right group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-500 text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          أخ
+        </div>
+        <div>
+          <span class="block font-bold text-slate-900 dark:text-white leading-tight">أحمد الخولي</span>
+          <span class="block text-xs text-slate-500 dark:text-slate-400">مطور برمجيات وتطبيقات</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <button type="button" data-nav="hero" class="nav-link text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">الرئيسية</button>
+        <button type="button" data-nav="about" class="nav-link text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">نبذة عني</button>
+        <button type="button" data-nav="services" class="nav-link text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">خدماتي</button>
+        <button type="button" data-nav="contact" class="nav-link text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">تواصل معي</button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="themeToggleBtn" aria-label="تبديل المظهر" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+
+        <a href="https://ahmeedn.github.io/AWM-PRO/index2.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors">
+          <span>تواصل معي</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuBtn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+      <button type="button" data-nav="hero" class="mobile-nav-link block w-full text-right px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">الرئيسية</button>
+      <button type="button" data-nav="about" class="mobile-nav-link block w-full text-right px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">نبذة عني</button>
+      <button type="button" data-nav="services" class="mobile-nav-link block w-full text-right px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">خدماتي</button>
+      <button type="button" data-nav="contact" class="mobile-nav-link block w-full text-right px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">تواصل معي</button>
+      <a href="https://ahmeedn.github.io/AWM-PRO/index2.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold">
+        <span>تواصل معي مباشرة</span>
+        <i data-lucide="external-link" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="homeView" class="fade-in">
+
+      <!-- Hero Section (Minimal & Airy) -->
+      <section id="hero" class="py-16 sm:py-24 bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 border-b border-slate-200/70 dark:border-slate-800/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-indigo-300 border border-brand-100 dark:border-brand-800">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span>بائع محترف</span>
+            <span class="text-slate-300 dark:text-slate-600">•</span>
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-current"></i>
+            <span>5.5 (5)</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            أحمد الخولي
+          </h1>
+          <p class="text-lg sm:text-xl font-bold text-brand-600 dark:text-indigo-400">
+            مطور مواقع وتطبيقات Desktop وحلول إدارة البيانات
+          </p>
+
+          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">
+            أحوّل الأفكار والمهام المعقدة إلى برامج ومواقع عملية تجمع بين التصميم الاحترافي والأداء السريع وسهولة الاستخدام.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" id="exploreServicesBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-sm transition-all">
+              <span>تصفح خدماتي</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </button>
+            <a href="https://ahmeedn.github.io/AWM-PRO/index2.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-brand-500 text-slate-800 dark:text-slate-100 font-bold transition-all">
+              <span>تواصل معي</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-brand-600 dark:text-indigo-400"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Moving Client 5-Star Strip -->
+      <section aria-label="تقييمات العملاء" class="marquee-wrapper overflow-hidden bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 py-3.5" dir="ltr">
+        <div class="marquee-track items-center gap-4">
+          <div class="flex items-center gap-4 shrink-0 pr-4" dir="rtl">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • نظام إدارة فواتير</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"برنامج عملي وسريع ودقيق"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • منصة امتحانات</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"تصميم احترافي وسهولة في الاستخدام"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • إدارة عملاء ومبيعات</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"تنظيم ممتاز وأداء مستقر"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • لوحة تحكم وبيانات</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"التزام تام بالمواعيد وجودة عالية"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • حلول أتمتة</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"تعاون رائع وتنفيذ متقن"</span>
+            </div>
+          </div>
+
+          <!-- Duplicate group for seamless infinite loop -->
+          <div class="flex items-center gap-4 shrink-0 pr-4" dir="rtl" aria-hidden="true">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • نظام إدارة فواتير</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"برنامج عملي وسريع ودقيق"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • منصة امتحانات</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"تصميم احترافي وسهولة في الاستخدام"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • إدارة عملاء ومبيعات</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"تنظيم ممتاز وأداء مستقر"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • لوحة تحكم وبيانات</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"التزام تام بالمواعيد وجودة عالية"</span>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+              <div class="flex items-center gap-0.5 text-amber-400">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">عميل • حلول أتمتة</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">"تعاون رائع وتنفيذ متقن"</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About & Expertise Section (Compact & Clean) -->
+      <section id="about" class="py-12 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">نبذة عني وخبراتي</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            أساعد الأفراد والشركات على تنظيم أعمالهم وإدارة المبيعات والعملاء والفواتير عبر أنظمة برمجية مخصصة.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm">
+            <i data-lucide="monitor" class="w-4 h-4 text-brand-600 dark:text-indigo-400"></i>
+            تطبيقات Desktop للمبيعات والبيانات
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm">
+            <i data-lucide="globe" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            مواقع الويب والمنصات الإلكترونية
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+            أنظمة الامتحانات والتعليم الإلكتروني
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm">
+            <i data-lucide="database" class="w-4 h-4 text-sky-600 dark:text-sky-400"></i>
+            لوحات التحكم وقواعد البيانات
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4 text-purple-600 dark:text-purple-400"></i>
+            الأتمتة والذكاء الاصطناعي
+          </span>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="py-12 sm:py-16 bg-slate-100/70 dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">خدماتي</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">اختر أي خدمة لعرض التفاصيل ومعرض الصور</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+              <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm transition-all">الكل</button>
+              <button type="button" data-filter="desktop" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all">تطبيقات Desktop</button>
+              <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all">تطوير الويب</button>
+            </div>
+          </div>
+
+          <!-- Services Grid -->
+          <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact CTA Section (Compact) -->
+      <section id="contact" class="py-12 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="rounded-3xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white p-7 sm:p-10 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-right">
+          <div class="space-y-1.5">
+            <h2 class="text-xl sm:text-2xl font-extrabold">جاهز لبدء مشروعك القادم؟</h2>
+            <p class="text-indigo-100 text-sm">تواصل معي الآن لمناقشة التفاصيل وتنفيذ النظام المناسب لك.</p>
+          </div>
+          <a href="https://ahmeedn.github.io/AWM-PRO/index2.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-brand-700 hover:bg-indigo-50 font-extrabold shadow-md shrink-0 transition-all">
+            <span>تواصل معي</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== SERVICE DETAIL VIEW ==================== -->
+    <div id="serviceDetailView" class="hidden fade-in py-8 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Top Breadcrumb & Back -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <button type="button" id="backToHomeBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-500 text-slate-700 dark:text-slate-200 text-sm font-bold transition-colors">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <span>العودة إلى الخدمات</span>
+          </button>
+          <span class="text-slate-400">/</span>
+          <span id="detailBreadcrumbTitle" class="text-sm font-semibold text-slate-600 dark:text-slate-300 truncate max-w-[200px] sm:max-w-xs"></span>
+        </div>
+
+
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Gallery Column -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="relative rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 aspect-[16/10] group">
+            <img id="detailMainImage" src="" alt="" class="w-full h-full object-contain bg-slate-900/5 dark:bg-slate-950/60 cursor-zoom-in transition-transform duration-300" />
+            
+            <!-- Prev / Next Buttons -->
+            <button type="button" id="galleryPrevBtn" aria-label="الصورة السابقة" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-white shadow-md flex items-center justify-center hover:bg-white dark:hover:bg-slate-800 transition-all">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+            <button type="button" id="galleryNextBtn" aria-label="الصورة التالية" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-white shadow-md flex items-center justify-center hover:bg-white dark:hover:bg-slate-800 transition-all">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Image Counter & Zoom Hint -->
+            <div class="absolute bottom-3 left-3 flex items-center gap-2">
+              <span id="galleryCounter" class="px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs font-bold backdrop-blur-sm">1 / 1</span>
+              <button type="button" id="openLightboxBtn" aria-label="تكبير الصورة" class="p-1.5 rounded-full bg-slate-900/75 text-white hover:bg-slate-900 backdrop-blur-sm transition-colors">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thumbnails -->
+          <div id="detailThumbnails" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Details Column -->
+        <div class="lg:col-span-5 space-y-6 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div>
+            <span id="detailCategory" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-indigo-300"></span>
+            <h1 id="detailTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-3 leading-snug"></h1>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4 text-brand-600 dark:text-indigo-400"></i>
+              <span>وصف الخدمة</span>
+            </h2>
+            <p id="detailDescription" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div id="detailFeaturesBlock" class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+              <span>المميزات والقدرات</span>
+            </h2>
+            <ul id="detailFeaturesList" class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <div id="detailHighlightBlock" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <a href="https://ahmeedn.github.io/AWM-PRO/index2.html" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-md shadow-brand-600/20 transition-all">
+              <span>اطلب هذه الخدمة / تواصل معي</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+            <p class="text-center text-xs text-slate-500 dark:text-slate-400">
+              بائع مستوى: محترف • تقييم 5.5 (5)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <button type="button" id="closeLightboxBtn" aria-label="إغلاق" class="absolute top-4 left-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button type="button" id="lightboxPrevBtn" aria-label="السابق" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+    <img id="lightboxImage" src="" alt="" class="max-w-full max-h-[85vh] rounded-xl object-contain shadow-2xl" />
+    <button type="button" id="lightboxNextBtn" aria-label="التالي" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <div id="lightboxCounter" class="absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div>© 2026 أحمد الخولي — جميع الحقوق محفوظة</div>
+      <div class="flex items-center gap-4">
+        <a href="https://ahmeedn.github.io/AWM-PRO/index2.html" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-indigo-400 hover:underline font-semibold inline-flex items-center gap-1.5">
+          <span>رابط التواصل المباشر</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
+      '<rect width="800" height="500" fill="#1e293b"/>' +
+      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="22">تعذر تحميل الصورة</text>' +
+      '</svg>'
+    );
+
+    const SERVICES = [
+      {
+        id: 'erp',
+        title: 'إدارة فواتير المبيعات',
+        categoryLabel: 'خدمات مالية • تطبيقات Desktop',
+        filterGroup: 'desktop',
+        shortDesc: 'برنامج Desktop احترافي ومتكامل لإدارة فواتير المبيعات وتنظيم البيع والمدفوعات والعملاء والمخزون.',
+        fullDesc: 'برنامج Desktop احترافي ومتكامل لإدارة فواتير المبيعات، يساعد الشركات والمحلات التجارية على تنظيم عمليات البيع وإصدار الفواتير ومتابعة المدفوعات والعملاء والمخزون بسهولة ودقة.',
+        features: [
+          'تنظيم عمليات البيع وإصدار الفواتير باحترافية',
+          'متابعة المدفوعات والمستحقات المالية بدقة',
+          'إدارة قاعدة بيانات العملاء وسجل تعاملاتهم',
+          'متابعة المخزون وحركة الأصناف بسهولة',
+          'واجهة سطح مكتب عملية وسريعة الاستخدام'
+        ],
+        highlight: 'مصمم خصيصاً للشركات والمحلات التجارية الباحثة عن دقة الحسابات وسرعة الأداء.',
+        images: [
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_main/96df43804e688209982f9e035de53980/c/d883ed1809813e0bd23e884c3a8bc1d3-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/77df2e937e07408f15709db97dbdc11b/c/848f47c0abf3feb50bfd4e4b3f03e000-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/a17d2be8025750224f4f090ad2d37c1d/c/2221b6d82a937a13f30ab09ce68dcbb1-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/e0b9f1694f8fc13e9c3ecdf74a77b3d3/c/7ed62c53af428355532d8f9d803cdb4b-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/f1c49e7786901c98535e5118b5c555a0/c/c760b3dd692c5b4c95b24c6db27520ad-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/9ce30c80e9cc6dde7853670481613eba/c/29603dff5203c8e519e2f94302284f55-large.jpg'
+        ]
+      },
+      {
+        id: 'quz',
+        title: 'منصة الامتحانات الذكية (Smart Exam Platform)',
+        categoryLabel: 'برمجيات • تطوير الويب',
+        filterGroup: 'web',
+        shortDesc: 'منصة امتحانات إلكترونية متكاملة للمدرسين والمؤسسات التعليمية مع تصحيح تلقائي ولوحة تحكم شاملة.',
+        fullDesc: 'أقدم خدمة تطوير وتصميم منصات امتحانات إلكترونية متكاملة تساعد المدرسين والمؤسسات التعليمية على إنشاء وإدارة الامتحانات أونلاين بسهولة واحترافية.\n\nتوفر المنصة تجربة متكاملة للطلاب والأدمن، بداية من إنشاء الامتحانات وحتى التصحيح وعرض النتائج والترتيب.',
+        features: [
+          'لوحة تحكم Admin لإدارة الامتحانات والطلاب والنتائج',
+          'إنشاء الامتحانات يدوياً أو استيرادها باستخدام JSON',
+          'دعم 9 أنواع مختلفة من الأسئلة',
+          'نظام تصحيح تلقائي وآمن على الخادم',
+          'عرض النتائج وترتيب الطلاب (Leaderboard)',
+          'مراجعة ملفات PDF أثناء أداء الامتحان دون إيقاف المؤقت',
+          'تسجيل محاولات الطلاب ومتابعة المحاولات المتكررة',
+          'تعديل الدرجات يدوياً وتصدير النتائج إلى Excel و CSV',
+          'واجهة عربية كاملة RTL مع دعم الوضع الليلي والنهاري',
+          'متوافقة مع أي جهاز هاتف أو حاسوب وقاعدة بيانات SQLite'
+        ],
+        highlight: 'ما يميز الخدمة: تصميم عملي وسهل الاستخدام، مع اهتمام بالأداء وتنظيم البيانات وتجربة المستخدم، لتوفير الوقت والجهد في إدارة العملية التعليمية. مناسبة للمدرسين، الأكاديميات، مراكز التدريب والمؤسسات التعليمية.',
+        images: [
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_main/115c1e26691f3ae236089dfedd1429de/c/bb44ae7d3778d75d207630d3616fd3fc-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/75f7d85e5216d047ccfc8fbe9444f8e5/c/cf5b422d7ec1916b280cc7235a67cf42-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/85b90b3aff6b5178de9e9d665924d421/DdCi0IRQQxBLrjPJMhdXv84BjO4u5zoV.png',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/96fcec03fcb1fb7cf588e6cb2c728689/tftHSkk0Vs0WQOKwMv0M2L115OeyPlZG.png',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/753172742e567d72a3e1f561b32cfc38/l6dd6FJnW3MSbOeDETPuKZar7kg2Vt3k.png',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/af9598bd7b8f124337a3e28e09834e97/rZMT5IwYeGADD74iDP7wRiJsGp0JydDU.png',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/69d00047fddc9d3d2409eee18f07beed/LRkXuyPUMBk6LTKk8D5xM4fI8vNBDyCz.png'
+        ]
+      },
+      {
+        id: 'client',
+        title: 'برامج Desktop لإدارة العملاء والمبيعات',
+        categoryLabel: 'برمجيات • تطوير برامج سطح المكتب',
+        filterGroup: 'desktop',
+        shortDesc: 'تطوير برامج Desktop احترافية لإدارة العملاء والمبيعات وتنظيم البيانات بسهولة ومرونة.',
+        fullDesc: 'أقدم خدمة تطوير برامج Desktop احترافية لإدارة العملاء والمبيعات وتنظيم البيانات بسهولة.',
+        features: [
+          'إدارة شاملة لبيانات العملاء وسجلات التواصل',
+          'تنظيم ومتابعة عمليات المبيعات اليومية',
+          'بحث سريع وفرز وتنظيم البيانات بسهولة',
+          'واجهات استخدام واضحة ومريحة للعمل اليومي'
+        ],
+        highlight: 'حل مثالي لأصحاب المشاريع والشركات لتوحيد بيانات العملاء ومتابعة المبيعات من مكان واحد.',
+        images: [
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_main/d643298f15bdbedd502039e41ba54ab3/c/f0c9823386308065c5813ad1def24528-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/9f2eb8bda8aff3c19081f514a3ed307a/c/199eef34b2e67a5ac74f4956cf3d9d9c-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/02630ce2ccb998d1d724a8e35c6bc127/c/ae596dd946453e97acaa7b8e3dff1b01-large.jpg',
+          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/d7086601cffe58f3d0a950d0272015b9/c/2d7f16d5ea0b4e1822c438487bb30e10-large.jpg'
+        ]
+      }
+    ];
+
+    const state = {
+      view: 'home',
+      filter: 'all',
+      activeServiceId: null,
+      activeImageIndex: 0,
+      lightboxOpen: false
+    };
+
+    // Theme Handling
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('portfolio_theme');
+      } catch (e) {}
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // Render Services Grid
+    function renderServicesGrid() {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = state.filter === 'all'
+        ? SERVICES
+        : SERVICES.filter(s => s.filterGroup === state.filter);
+
+      grid.innerHTML = filtered.map(service => `
+        <article data-service-id="${service.id}" class="service-card group cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col">
+          <div class="relative aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <img src="${service.images[0]}" alt="${service.title}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold text-brand-600 dark:text-indigo-400">${service.categoryLabel}</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
+                ${service.title}
+              </h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
+                ${service.shortDesc}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 group-hover:text-brand-600 dark:group-hover:text-indigo-400">
+              <span>${service.images.length} صور • عرض التفاصيل</span>
+              <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.service-card').forEach(card => {
+        card.addEventListener('click', () => {
+          openServicePage(card.dataset.serviceId);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Update Filter Buttons
+    function setFilter(filterKey) {
+      state.filter = filterKey;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filterKey;
+        if (active) {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all';
+        }
+      });
+      renderServicesGrid();
+    }
+
+    // Open Service Detail Page
+    function openServicePage(serviceId, pushHash = true) {
+      const service = SERVICES.find(s => s.id === serviceId);
+      if (!service) return;
+
+      state.view = 'service';
+      state.activeServiceId = serviceId;
+      state.activeImageIndex = 0;
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('serviceDetailView').classList.remove('hidden');
+
+      document.getElementById('detailBreadcrumbTitle').textContent = service.title;
+      document.getElementById('detailCategory').textContent = service.categoryLabel;
+      document.getElementById('detailTitle').textContent = service.title;
+      document.getElementById('detailDescription').textContent = service.fullDesc;
+
+      const featuresList = document.getElementById('detailFeaturesList');
+      featuresList.innerHTML = service.features.map(item => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-600 dark:bg-indigo-400 mt-2 shrink-0"></span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+
+      const highlightBlock = document.getElementById('detailHighlightBlock');
+      if (service.highlight) {
+        highlightBlock.textContent = service.highlight;
+        highlightBlock.classList.remove('hidden');
+      } else {
+        highlightBlock.classList.add('hidden');
+      }
+
+
+
+      renderGallery();
+
+      if (pushHash) {
+        try {
+          window.location.hash = 'service/' + serviceId;
+        } catch (e) {}
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderGallery() {
+      const service = SERVICES.find(s => s.id === state.activeServiceId);
+      if (!service) return;
+
+      const images = service.images;
+      const idx = state.activeImageIndex;
+      const mainImg = document.getElementById('detailMainImage');
+      mainImg.src = images[idx];
+      mainImg.alt = `${service.title} - صورة ${idx + 1}`;
+      mainImg.onerror = function () { this.onerror = null; this.src = FALLBACK_SVG; };
+
+      document.getElementById('galleryCounter').textContent = `${idx + 1} / ${images.length}`;
+
+      const thumbsContainer = document.getElementById('detailThumbnails');
+      thumbsContainer.innerHTML = images.map((url, i) => `
+        <button type="button" data-thumb-idx="${i}" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-100 dark:bg-slate-800 focus:outline-none transition-all ${i === idx ? 'thumb-active' : 'opacity-70 hover:opacity-100'}">
+          <img src="${url}" alt="صورة مصغرة ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      thumbsContainer.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeImageIndex = Number(btn.dataset.thumbIdx);
+          renderGallery();
+        });
+      });
+
+      if (state.lightboxOpen) {
+        updateLightboxImage();
+      }
+    }
+
+    function stepGallery(delta) {
+      const service = SERVICES.find(s => s.id === state.activeServiceId);
+      if (!service) return;
+      const len = service.images.length;
+      state.activeImageIndex = (state.activeImageIndex + delta + len) % len;
+      renderGallery();
+    }
+
+    function openLightbox() {
+      state.lightboxOpen = true;
+      updateLightboxImage();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      state.lightboxOpen = false;
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function updateLightboxImage() {
+      const service = SERVICES.find(s => s.id === state.activeServiceId);
+      if (!service) return;
+      const lbImg = document.getElementById('lightboxImage');
+      lbImg.src = service.images[state.activeImageIndex];
+      lbImg.onerror = function () { this.onerror = null; this.src = FALLBACK_SVG; };
+      document.getElementById('lightboxCounter').textContent = `${state.activeImageIndex + 1} / ${service.images.length}`;
+    }
+
+    // Navigate back to Home
+    function goHome(sectionId = null) {
+      state.view = 'home';
+      state.activeServiceId = null;
+      closeLightbox();
+
+      document.getElementById('serviceDetailView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+
+      try {
+        if (window.location.hash.startsWith('#service/')) {
+          history.replaceState(null, '', '#');
+        }
+      } catch (e) {}
+
+      if (sectionId) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 40);
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderServicesGrid();
+
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('brandHomeBtn').addEventListener('click', () => goHome('hero'));
+      document.getElementById('backToHomeBtn').addEventListener('click', () => goHome('services'));
+      document.getElementById('exploreServicesBtn').addEventListener('click', () => {
+        document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Nav links
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('mobileMenu').classList.add('hidden');
+          goHome(btn.dataset.nav);
+        });
+      });
+
+      // Mobile menu toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Category filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+      });
+
+      // Gallery controls
+      document.getElementById('galleryPrevBtn').addEventListener('click', () => stepGallery(-1));
+      document.getElementById('galleryNextBtn').addEventListener('click', () => stepGallery(1));
+      document.getElementById('detailMainImage').addEventListener('click', openLightbox);
+      document.getElementById('openLightboxBtn').addEventListener('click', openLightbox);
+
+      // Lightbox controls
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrevBtn').addEventListener('click', () => stepGallery(-1));
+      document.getElementById('lightboxNextBtn').addEventListener('click', () => stepGallery(1));
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'service') return;
+        if (e.key === 'Escape' && state.lightboxOpen) closeLightbox();
+        if (e.key === 'ArrowLeft') stepGallery(1);
+        if (e.key === 'ArrowRight') stepGallery(-1);
+      });
+
+      // Hash routing support
+      const handleHash = () => {
+        const h = window.location.hash;
+        if (h.startsWith('#service/')) {
+          const id = h.replace('#service/', '');
+          if (SERVICES.some(s => s.id === id)) {
+            openServicePage(id, false);
+          }
+        }
+      };
+      window.addEventListener('hashchange', handleHash);
+      handleHash();
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
