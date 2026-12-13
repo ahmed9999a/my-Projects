@@ -1869,7 +1869,7 @@
                 </div>
                 <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 font-arabic" dir="rtl">
                   <button id="discardNavBtn" class="bg-[#e04f26] hover:bg-[#c8411b] text-white text-xs font-semibold px-4 py-1.5 rounded-sm">تجاهل الحفظ</button>
-                  <button onclick="closeOesModal()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold px-4 py-1.5 rounded-sm">كنسل</button>
+                  <button onclick="closeOesModal()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold px-4 py-1.5 rounded-sm">Cancel</button>
                 </div>
               `);
               document.getElementById("discardNavBtn").addEventListener("click", () => {
@@ -1929,10 +1929,54 @@
             </div>
           `);
           document.getElementById("confirmEndYesBtn").addEventListener("click", () => {
-            closeOesModal();
-            stopExamTimer();
-            state.screen = "thankyou";
-            renderScreen();
+            setSharhStep("confirmEndPassword");
+            openOesModal(`
+              <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between font-arabic" dir="rtl">
+                <h3 class="text-base font-bold text-slate-800">تأكيد كلمة المرور لإنهاء الامتحان</h3>
+                <button onclick="closeOesModal()" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+              </div>
+              <div class="p-4 space-y-3 font-arabic" dir="rtl">
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  لإتمام تسليم الامتحان والانتقال إلى صفحة النهاية، يرجى إدخال <strong>كلمة المرور (الرقم القومي - 14 خانة)</strong> مرة أخرى ثم الضغط على <strong>تأكيد</strong>.
+                </p>
+                <div class="flex items-center bg-white border border-slate-300 rounded-sm px-2.5 py-1.5" dir="ltr">
+                  <svg class="w-4 h-4 text-slate-500 mr-2 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9h-1V7a4 4 0 00-8 0v2H7a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2v-8a2 2 0 00-2-2zm-7-2a2 2 0 114 0v2h-4V7z"/></svg>
+                  <input id="confirmEndPasswordInput" type="password" maxlength="14" value="" placeholder="Password (الرقم القومي - 14 خانة)" class="w-full text-sm focus:outline-none text-slate-700" />
+                </div>
+                <div id="confirmEndPasswordError" class="hidden text-xs text-red-600 font-semibold"></div>
+              </div>
+              <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 font-arabic" dir="rtl">
+                <button id="confirmEndPasswordBtn" class="bg-[#5cb85c] hover:bg-[#4cae4c] text-white text-xs font-semibold px-4 py-1.5 rounded-sm">تأكيد</button>
+                <button onclick="closeOesModal()" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold px-4 py-1.5 rounded-sm">إلغاء</button>
+              </div>
+            `);
+
+            const pwdInput = document.getElementById("confirmEndPasswordInput");
+            const pwdError = document.getElementById("confirmEndPasswordError");
+            setTimeout(() => pwdInput && pwdInput.focus(), 50);
+
+            function submitEndPassword() {
+              const entered = pwdInput.value.trim();
+              if (entered.length !== 14) {
+                pwdError.textContent = "يجب إدخال الرقم القومي المكون من 14 خانة.";
+                pwdError.classList.remove("hidden");
+                return;
+              }
+              if (entered !== state.username) {
+                pwdError.textContent = "كلمة المرور غير مطابقة للرقم القومي الذي سجلت به الدخول.";
+                pwdError.classList.remove("hidden");
+                return;
+              }
+              closeOesModal();
+              stopExamTimer();
+              state.screen = "thankyou";
+              renderScreen();
+            }
+
+            document.getElementById("confirmEndPasswordBtn").addEventListener("click", submitEndPassword);
+            pwdInput.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") submitEndPassword();
+            });
           });
         });
         return;
@@ -2032,10 +2076,14 @@
       },
       confirmEnd: {
         title: "الخطوة 9: تأكيد إنهاء الامتحان",
-        text: "تأكد من عدد الأسئلة المحلولة ثم اضغط على <strong>Yes</strong> لإنهاء الامتحان."
+        text: "تأكد من عدد الأسئلة المحلولة ثم اضغط على <strong>Yes</strong> للانتقال إلى خطوة تأكيد كلمة المرور."
+      },
+      confirmEndPassword: {
+        title: "الخطوة 10: تأكيد كلمة المرور",
+        text: "أدخل <strong>كلمة المرور (الرقم القومي - 14 خانة)</strong> مرة أخرى ثم اضغط على زر <strong>تأكيد</strong> لإتمام تسليم الامتحان."
       },
       thankyou: {
-        title: "الخطوة 10: انتهاء الامتحان",
+        title: "الخطوة 11: انتهاء الامتحان",
         text: "تم تسليم الامتحان بنجاح! اضغط على زر <strong>Logout</strong> بالأعلى لتسجيل الخروج."
       }
     };
@@ -2350,6 +2398,7 @@
             <div class="font-bold text-[#00837e]">3. الحفظ وزر إنهاء الامتحان (End Test)</div>
             <p>• اضغط <strong>Save &amp; Next</strong> لحفظ إجابتك قبل الانتقال، وإذا حاولت الانتقال بدون حفظ سيظهر لك تنبيه.</p>
             <p>• زر <strong>End Test</strong> يكون <strong>مقفولاً</strong> في بداية الامتحان، ويُفتح تلقائياً بعد مرور <strong>نصف الوقت بالضبط</strong> (عند تبقي <strong>10:00</strong> دقائق).</p>
+            <p>• بعد الضغط على <strong>End Test</strong> ثم <strong>Yes</strong>، سيطلب منك النظام إدخال <strong>كلمة المرور (الرقم القومي)</strong> مرة أخرى والضغط على <strong>تأكيد</strong> للانتقال إلى صفحة إتمام تسليم الامتحان (<strong>Thank you</strong>).</p>
           </div>
         </div>
         <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex justify-end font-arabic" dir="rtl">
