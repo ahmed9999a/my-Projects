@@ -4,6 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أحمد الخولي | مطور برمجيات ومواقع وتطبيقات Desktop</title>
+
+  <!-- SEO الأساسي -->
+  <meta name="description" content="أحمد الخولي - مطور مواقع وتطبيقات Desktop وحلول إدارة البيانات. أحوّل الأفكار والمهام المعقدة إلى برامج ومواقع عملية تجمع بين التصميم الاحترافي والأداء السريع." />
+  <meta name="keywords" content="أحمد الخولي, مطور برمجيات, تطبيقات Desktop, تصميم مواقع, إدارة فواتير, لوحات تحكم, منصات امتحانات, برمجة أنظمة" />
+  <meta name="author" content="أحمد الخولي" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ahmeedn.github.io/AWM-PRO/" />
+
+  <!-- Open Graph (واتساب، فيسبوك، تيليجرام، لينكدإن) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:site_name" content="أحمد الخولي | مطور برمجيات" />
+  <meta property="og:title" content="أحمد الخولي | مطور برمجيات ومواقع وتطبيقات Desktop" />
+  <meta property="og:description" content="أحوّل الأفكار والمهام المعقدة إلى برامج ومواقع عملية تجمع بين التصميم الاحترافي والأداء السريع وسهولة الاستخدام." />
+  <meta property="og:url" content="https://ahmeedn.github.io/AWM-PRO/" />
+  <meta property="og:image" content="https://ahmeedn.github.io/AWM-PRO/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="أحمد الخولي - مطور برمجيات ومواقع وتطبيقات Desktop" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="أحمد الخولي | مطور برمجيات ومواقع وتطبيقات Desktop" />
+  <meta name="twitter:description" content="أحوّل الأفكار والمهام المعقدة إلى برامج ومواقع عملية تجمع بين التصميم الاحترافي والأداء السريع وسهولة الاستخدام." />
+  <meta name="twitter:image" content="https://ahmeedn.github.io/AWM-PRO/images/og-cover.jpg" />
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -134,7 +160,7 @@
             <span>بائع محترف</span>
             <span class="text-slate-300 dark:text-slate-600">•</span>
             <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-current"></i>
-            <span>5.5 (5)</span>
+            <span>5.0 (5)</span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -376,7 +402,10 @@
           <span id="detailBreadcrumbTitle" class="text-sm font-semibold text-slate-600 dark:text-slate-300 truncate max-w-[200px] sm:max-w-xs"></span>
         </div>
 
-
+        <button type="button" id="copyShareLinkBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-indigo-300 border border-brand-200 dark:border-brand-800 hover:bg-brand-100 dark:hover:bg-brand-900/60 text-sm font-bold transition-colors">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span id="copyShareLinkText">نسخ رابط المشاركة</span>
+        </button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -441,7 +470,7 @@
               <i data-lucide="external-link" class="w-4 h-4"></i>
             </a>
             <p class="text-center text-xs text-slate-500 dark:text-slate-400">
-              بائع مستوى: محترف • تقييم 5.5 (5)
+              بائع مستوى: محترف • تقييم 5.0 (5)
             </p>
           </div>
         </div>
@@ -479,6 +508,9 @@
   </footer>
 
   <script>
+    const SITE_BASE_URL = 'https://ahmeedn.github.io/AWM-PRO/';
+    const DEFAULT_OG_IMAGE = SITE_BASE_URL + 'images/og-cover.jpg';
+
     const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
       '<rect width="800" height="500" fill="#1e293b"/>' +
@@ -486,361 +518,398 @@
       '</svg>'
     );
 
+    // استبدل أو أضف باقي خدماتك وصورك الحقيقية هنا
     const SERVICES = [
       {
         id: 'erp',
         title: 'إدارة فواتير المبيعات',
-        categoryLabel: 'خدمات مالية • تطبيقات Desktop',
-        filterGroup: 'desktop',
-        shortDesc: 'برنامج Desktop احترافي ومتكامل لإدارة فواتير المبيعات وتنظيم البيع والمدفوعات والعملاء والمخزون.',
-        fullDesc: 'برنامج Desktop احترافي ومتكامل لإدارة فواتير المبيعات، يساعد الشركات والمحلات التجارية على تنظيم عمليات البيع وإصدار الفواتير ومتابعة المدفوعات والعملاء والمخزون بسهولة ودقة.',
+        category: 'desktop',
+        categoryLabel: 'خدمات مالية • تطبيق Desktop',
+        description: 'نظام متكامل لإدارة فواتير المبيعات والمشتريات، متابعة العملاء والموردين، وإصدار التقارير المالية الدقيقة بسرعة وسهولة.',
         features: [
-          'تنظيم عمليات البيع وإصدار الفواتير باحترافية',
-          'متابعة المدفوعات والمستحقات المالية بدقة',
-          'إدارة قاعدة بيانات العملاء وسجل تعاملاتهم',
-          'متابعة المخزون وحركة الأصناف بسهولة',
-          'واجهة سطح مكتب عملية وسريعة الاستخدام'
+          'إصدار وطباعة فواتير المبيعات والضرائب بضغطة زر',
+          'إدارة المخزون والتنبيه بنقص الأصناف',
+          'متابعة حسابات العملاء والموردين والأقساط',
+          'تقارير أرباح يومية وشهرية ونسخ احتياطي تلقائي'
         ],
-        highlight: 'مصمم خصيصاً للشركات والمحلات التجارية الباحثة عن دقة الحسابات وسرعة الأداء.',
+        highlight: 'مناسب للمحلات والشركات التجارية التي تحتاج نظاماً سريعاً يعمل بدون إنترنت.',
         images: [
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_main/96df43804e688209982f9e035de53980/c/d883ed1809813e0bd23e884c3a8bc1d3-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/77df2e937e07408f15709db97dbdc11b/c/848f47c0abf3feb50bfd4e4b3f03e000-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/a17d2be8025750224f4f090ad2d37c1d/c/2221b6d82a937a13f30ab09ce68dcbb1-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/e0b9f1694f8fc13e9c3ecdf74a77b3d3/c/7ed62c53af428355532d8f9d803cdb4b-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/f1c49e7786901c98535e5118b5c555a0/c/c760b3dd692c5b4c95b24c6db27520ad-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/9ce30c80e9cc6dde7853670481613eba/c/29603dff5203c8e519e2f94302284f55-large.jpg'
+          'https://ahmeedn.github.io/AWM-PRO/images/erp-1.jpg'
         ]
       },
       {
-        id: 'quz',
-        title: 'منصة الامتحانات الذكية (Smart Exam Platform)',
-        categoryLabel: 'برمجيات • تطوير الويب',
-        filterGroup: 'web',
-        shortDesc: 'منصة امتحانات إلكترونية متكاملة للمدرسين والمؤسسات التعليمية مع تصحيح تلقائي ولوحة تحكم شاملة.',
-        fullDesc: 'أقدم خدمة تطوير وتصميم منصات امتحانات إلكترونية متكاملة تساعد المدرسين والمؤسسات التعليمية على إنشاء وإدارة الامتحانات أونلاين بسهولة واحترافية.\n\nتوفر المنصة تجربة متكاملة للطلاب والأدمن، بداية من إنشاء الامتحانات وحتى التصحيح وعرض النتائج والترتيب.',
+        id: 'exams',
+        title: 'منصة امتحانات إلكترونية',
+        category: 'web',
+        categoryLabel: 'تطوير الويب • تعليم إلكتروني',
+        description: 'منصة ويب احترافية لإجراء الاختبارات الإلكترونية وتصحيحها تلقائياً مع عرض النتائج الفورية وتحليل أداء الطلاب.',
         features: [
-          'لوحة تحكم Admin لإدارة الامتحانات والطلاب والنتائج',
-          'إنشاء الامتحانات يدوياً أو استيرادها باستخدام JSON',
-          'دعم 9 أنواع مختلفة من الأسئلة',
-          'نظام تصحيح تلقائي وآمن على الخادم',
-          'عرض النتائج وترتيب الطلاب (Leaderboard)',
-          'مراجعة ملفات PDF أثناء أداء الامتحان دون إيقاف المؤقت',
-          'تسجيل محاولات الطلاب ومتابعة المحاولات المتكررة',
-          'تعديل الدرجات يدوياً وتصدير النتائج إلى Excel و CSV',
-          'واجهة عربية كاملة RTL مع دعم الوضع الليلي والنهاري',
-          'متوافقة مع أي جهاز هاتف أو حاسوب وقاعدة بيانات SQLite'
+          'بنك أسئلة متنوع (اختيار من متعدد، صح وخطأ، مقالي)',
+          'مؤقت زمني ذكي ومنع الغش أثناء الامتحان',
+          'تصحيح تلقائي وإصدار شهادات ونتائج فورية',
+          'لوحة تحكم كاملة للمعلمين والإدارة'
         ],
-        highlight: 'ما يميز الخدمة: تصميم عملي وسهل الاستخدام، مع اهتمام بالأداء وتنظيم البيانات وتجربة المستخدم، لتوفير الوقت والجهد في إدارة العملية التعليمية. مناسبة للمدرسين، الأكاديميات، مراكز التدريب والمؤسسات التعليمية.',
+        highlight: 'متجاوبة مع جميع الشاشات (موبايل، تابلت، كمبيوتر).',
         images: [
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_main/115c1e26691f3ae236089dfedd1429de/c/bb44ae7d3778d75d207630d3616fd3fc-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/75f7d85e5216d047ccfc8fbe9444f8e5/c/cf5b422d7ec1916b280cc7235a67cf42-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/85b90b3aff6b5178de9e9d665924d421/DdCi0IRQQxBLrjPJMhdXv84BjO4u5zoV.png',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/96fcec03fcb1fb7cf588e6cb2c728689/tftHSkk0Vs0WQOKwMv0M2L115OeyPlZG.png',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/753172742e567d72a3e1f561b32cfc38/l6dd6FJnW3MSbOeDETPuKZar7kg2Vt3k.png',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/af9598bd7b8f124337a3e28e09834e97/rZMT5IwYeGADD74iDP7wRiJsGp0JydDU.png',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/69d00047fddc9d3d2409eee18f07beed/LRkXuyPUMBk6LTKk8D5xM4fI8vNBDyCz.png'
+          'https://ahmeedn.github.io/AWM-PRO/images/exams-1.jpg'
         ]
       },
       {
-        id: 'client',
-        title: 'برامج Desktop لإدارة العملاء والمبيعات',
-        categoryLabel: 'برمجيات • تطوير برامج سطح المكتب',
-        filterGroup: 'desktop',
-        shortDesc: 'تطوير برامج Desktop احترافية لإدارة العملاء والمبيعات وتنظيم البيانات بسهولة ومرونة.',
-        fullDesc: 'أقدم خدمة تطوير برامج Desktop احترافية لإدارة العملاء والمبيعات وتنظيم البيانات بسهولة.',
+        id: 'crm',
+        title: 'نظام إدارة العملاء والمبيعات',
+        category: 'desktop',
+        categoryLabel: 'إدارة الأعمال • تطبيق Desktop',
+        description: 'برنامج مخصص لتنظيم قاعدة بيانات العملاء، تتبع الصفقات والمكالمات، وتذكير فريق المبيعات بالمواعيد والمتابعات.',
         features: [
-          'إدارة شاملة لبيانات العملاء وسجلات التواصل',
-          'تنظيم ومتابعة عمليات المبيعات اليومية',
-          'بحث سريع وفرز وتنظيم البيانات بسهولة',
-          'واجهات استخدام واضحة ومريحة للعمل اليومي'
+          'ملف متكامل لكل عميل وسجل التواصل',
+          'تتبع مراحل المبيعات وحالة كل طلب',
+          'تنبيهات المتابعة والمهام اليومية',
+          'تصدير البيانات إلى Excel و PDF'
         ],
-        highlight: 'حل مثالي لأصحاب المشاريع والشركات لتوحيد بيانات العملاء ومتابعة المبيعات من مكان واحد.',
+        highlight: 'يساعدك على زيادة المبيعات وعدم ضياع أي عميل محتمل.',
         images: [
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_main/d643298f15bdbedd502039e41ba54ab3/c/f0c9823386308065c5813ad1def24528-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/9f2eb8bda8aff3c19081f514a3ed307a/c/199eef34b2e67a5ac74f4956cf3d9d9c-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/02630ce2ccb998d1d724a8e35c6bc127/c/ae596dd946453e97acaa7b8e3dff1b01-large.jpg',
-          'https://kafiil.s3.eu-central-1.amazonaws.com/media/gig_other/d7086601cffe58f3d0a950d0272015b9/c/2d7f16d5ea0b4e1822c438487bb30e10-large.jpg'
+          'https://ahmeedn.github.io/AWM-PRO/images/crm-1.jpg'
         ]
       }
     ];
 
-    const state = {
-      view: 'home',
-      filter: 'all',
-      activeServiceId: null,
-      activeImageIndex: 0,
-      lightboxOpen: false
-    };
+    // DOM Elements
+    const homeView = document.getElementById('homeView');
+    const serviceDetailView = document.getElementById('serviceDetailView');
+    const servicesGrid = document.getElementById('servicesGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
 
-    // Theme Handling
+    const detailBreadcrumbTitle = document.getElementById('detailBreadcrumbTitle');
+    const detailCategory = document.getElementById('detailCategory');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailDescription = document.getElementById('detailDescription');
+    const detailFeaturesBlock = document.getElementById('detailFeaturesBlock');
+    const detailFeaturesList = document.getElementById('detailFeaturesList');
+    const detailHighlightBlock = document.getElementById('detailHighlightBlock');
+
+    const detailMainImage = document.getElementById('detailMainImage');
+    const detailThumbnails = document.getElementById('detailThumbnails');
+    const galleryCounter = document.getElementById('galleryCounter');
+    const galleryPrevBtn = document.getElementById('galleryPrevBtn');
+    const galleryNextBtn = document.getElementById('galleryNextBtn');
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const openLightboxBtn = document.getElementById('openLightboxBtn');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+    const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+
+    const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+    const copyShareLinkText = document.getElementById('copyShareLinkText');
+
+    let currentFilter = 'all';
+    let activeService = null;
+    let currentImageIndex = 0;
+
+    // Theme Management
     function initTheme() {
-      let saved = null;
-      try {
-        saved = localStorage.getItem('portfolio_theme');
-      } catch (e) {}
-      if (saved === 'dark') {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
         document.documentElement.classList.add('dark');
       }
     }
 
-    function toggleTheme() {
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
-      try {
-        localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
-      } catch (e) {}
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Mobile Menu
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Dynamic SEO Updater
+    function updatePageSEO(service) {
+      const title = service
+        ? `${service.title} | أحمد الخولي`
+        : 'أحمد الخولي | مطور برمجيات ومواقع وتطبيقات Desktop';
+      const desc = service
+        ? service.description.slice(0, 155)
+        : 'أحمد الخولي - مطور مواقع وتطبيقات Desktop وحلول إدارة البيانات. أحوّل الأفكار والمهام المعقدة إلى برامج ومواقع عملية.';
+      const img = service && service.images && service.images.length
+        ? new URL(service.images[0], SITE_BASE_URL).href
+        : DEFAULT_OG_IMAGE;
+      const shareUrl = service
+        ? `${SITE_BASE_URL}s/${service.id}.html`
+        : SITE_BASE_URL;
+
+      document.title = title;
+
+      const setMeta = (selector, value) => {
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute('content', value);
+      };
+
+      setMeta('meta[name="description"]', desc);
+      setMeta('meta[property="og:title"]', title);
+      setMeta('meta[property="og:description"]', desc);
+      setMeta('meta[property="og:image"]', img);
+      setMeta('meta[property="og:url"]', shareUrl);
+      setMeta('meta[name="twitter:title"]', title);
+      setMeta('meta[name="twitter:description"]', desc);
+      setMeta('meta[name="twitter:image"]', img);
+
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', shareUrl);
     }
 
     // Render Services Grid
-    function renderServicesGrid() {
-      const grid = document.getElementById('servicesGrid');
-      const filtered = state.filter === 'all'
+    function renderServices() {
+      const list = currentFilter === 'all'
         ? SERVICES
-        : SERVICES.filter(s => s.filterGroup === state.filter);
+        : SERVICES.filter(s => s.category === currentFilter);
 
-      grid.innerHTML = filtered.map(service => `
-        <article data-service-id="${service.id}" class="service-card group cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col">
-          <div class="relative aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
-            <img src="${service.images[0]}" alt="${service.title}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <span class="text-xs font-bold text-brand-600 dark:text-indigo-400">${service.categoryLabel}</span>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
-                ${service.title}
-              </h3>
-              <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
-                ${service.shortDesc}
-              </p>
+      servicesGrid.innerHTML = list.map(service => {
+        const cover = (service.images && service.images[0]) ? service.images[0] : FALLBACK_SVG;
+        return `
+          <article data-service-id="${service.id}" class="service-card group cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col">
+            <div class="aspect-[16/10] bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
+              <img src="${cover}" alt="${service.title}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900/90 text-brand-700 dark:text-indigo-300 backdrop-blur-sm shadow-sm">
+                ${service.categoryLabel}
+              </span>
             </div>
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 group-hover:text-brand-600 dark:group-hover:text-indigo-400">
-              <span>${service.images.length} صور • عرض التفاصيل</span>
-              <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-indigo-400 transition-colors">
+                  ${service.title}
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  ${service.description}
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-brand-600 dark:text-indigo-400">
+                <span>عرض التفاصيل والصور</span>
+                <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+              </div>
             </div>
-          </div>
-        </article>
-      `).join('');
+          </article>
+        `;
+      }).join('');
 
-      grid.querySelectorAll('.service-card').forEach(card => {
+      document.querySelectorAll('.service-card').forEach(card => {
         card.addEventListener('click', () => {
-          openServicePage(card.dataset.serviceId);
+          openServiceDetail(card.dataset.serviceId);
         });
       });
 
       if (window.lucide) lucide.createIcons();
     }
 
-    // Update Filter Buttons
-    function setFilter(filterKey) {
-      state.filter = filterKey;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const active = btn.dataset.filter === filterKey;
-        if (active) {
-          btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm transition-all';
-        } else {
-          btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all';
-        }
+    // Filter Clicks
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          const isActive = b.dataset.filter === currentFilter;
+          b.className = isActive
+            ? 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow-sm transition-all'
+            : 'filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-400 transition-all';
+        });
+        renderServices();
       });
-      renderServicesGrid();
-    }
+    });
 
-    // Open Service Detail Page
-    function openServicePage(serviceId, pushHash = true) {
-      const service = SERVICES.find(s => s.id === serviceId);
-      if (!service) return;
+    // Gallery Helpers
+    function updateGallery() {
+      if (!activeService) return;
+      const images = (activeService.images && activeService.images.length) ? activeService.images : [FALLBACK_SVG];
+      const src = images[currentImageIndex] || FALLBACK_SVG;
 
-      state.view = 'service';
-      state.activeServiceId = serviceId;
-      state.activeImageIndex = 0;
+      detailMainImage.src = src;
+      detailMainImage.alt = activeService.title;
+      detailMainImage.onerror = () => { detailMainImage.src = FALLBACK_SVG; };
 
-      document.getElementById('homeView').classList.add('hidden');
-      document.getElementById('serviceDetailView').classList.remove('hidden');
+      lightboxImage.src = src;
+      lightboxImage.alt = activeService.title;
+      lightboxImage.onerror = () => { lightboxImage.src = FALLBACK_SVG; };
 
-      document.getElementById('detailBreadcrumbTitle').textContent = service.title;
-      document.getElementById('detailCategory').textContent = service.categoryLabel;
-      document.getElementById('detailTitle').textContent = service.title;
-      document.getElementById('detailDescription').textContent = service.fullDesc;
+      const counterText = `${currentImageIndex + 1} / ${images.length}`;
+      galleryCounter.textContent = counterText;
+      lightboxCounter.textContent = counterText;
 
-      const featuresList = document.getElementById('detailFeaturesList');
-      featuresList.innerHTML = service.features.map(item => `
-        <li class="flex items-start gap-2.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-600 dark:bg-indigo-400 mt-2 shrink-0"></span>
-          <span>${item}</span>
-        </li>
-      `).join('');
-
-      const highlightBlock = document.getElementById('detailHighlightBlock');
-      if (service.highlight) {
-        highlightBlock.textContent = service.highlight;
-        highlightBlock.classList.remove('hidden');
-      } else {
-        highlightBlock.classList.add('hidden');
-      }
-
-
-
-      renderGallery();
-
-      if (pushHash) {
-        try {
-          window.location.hash = 'service/' + serviceId;
-        } catch (e) {}
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function renderGallery() {
-      const service = SERVICES.find(s => s.id === state.activeServiceId);
-      if (!service) return;
-
-      const images = service.images;
-      const idx = state.activeImageIndex;
-      const mainImg = document.getElementById('detailMainImage');
-      mainImg.src = images[idx];
-      mainImg.alt = `${service.title} - صورة ${idx + 1}`;
-      mainImg.onerror = function () { this.onerror = null; this.src = FALLBACK_SVG; };
-
-      document.getElementById('galleryCounter').textContent = `${idx + 1} / ${images.length}`;
-
-      const thumbsContainer = document.getElementById('detailThumbnails');
-      thumbsContainer.innerHTML = images.map((url, i) => `
-        <button type="button" data-thumb-idx="${i}" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-100 dark:bg-slate-800 focus:outline-none transition-all ${i === idx ? 'thumb-active' : 'opacity-70 hover:opacity-100'}">
-          <img src="${url}" alt="صورة مصغرة ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" class="w-full h-full object-cover" />
+      detailThumbnails.innerHTML = images.map((img, idx) => `
+        <button type="button" data-idx="${idx}" class="thumb-btn rounded-xl overflow-hidden aspect-[16/10] bg-slate-200 dark:bg-slate-800 ${idx === currentImageIndex ? 'thumb-active' : 'opacity-70 hover:opacity-100'} transition-all">
+          <img src="${img}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" class="w-full h-full object-cover" />
         </button>
       `).join('');
 
-      thumbsContainer.querySelectorAll('button').forEach(btn => {
+      document.querySelectorAll('.thumb-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.activeImageIndex = Number(btn.dataset.thumbIdx);
-          renderGallery();
+          currentImageIndex = Number(btn.dataset.idx);
+          updateGallery();
         });
       });
-
-      if (state.lightboxOpen) {
-        updateLightboxImage();
-      }
     }
 
-    function stepGallery(delta) {
-      const service = SERVICES.find(s => s.id === state.activeServiceId);
-      if (!service) return;
-      const len = service.images.length;
-      state.activeImageIndex = (state.activeImageIndex + delta + len) % len;
-      renderGallery();
+    function prevImage() {
+      if (!activeService || !activeService.images?.length) return;
+      currentImageIndex = (currentImageIndex - 1 + activeService.images.length) % activeService.images.length;
+      updateGallery();
     }
 
+    function nextImage() {
+      if (!activeService || !activeService.images?.length) return;
+      currentImageIndex = (currentImageIndex + 1) % activeService.images.length;
+      updateGallery();
+    }
+
+    galleryPrevBtn.addEventListener('click', prevImage);
+    galleryNextBtn.addEventListener('click', nextImage);
+    lightboxPrevBtn.addEventListener('click', prevImage);
+    lightboxNextBtn.addEventListener('click', nextImage);
+
+    // Lightbox
     function openLightbox() {
-      state.lightboxOpen = true;
-      updateLightboxImage();
-      document.getElementById('lightboxModal').classList.remove('hidden');
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
-
     function closeLightbox() {
-      state.lightboxOpen = false;
-      document.getElementById('lightboxModal').classList.add('hidden');
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
-    function updateLightboxImage() {
-      const service = SERVICES.find(s => s.id === state.activeServiceId);
+    openLightboxBtn.addEventListener('click', openLightbox);
+    detailMainImage.addEventListener('click', openLightbox);
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') prevImage();
+      if (e.key === 'ArrowLeft') nextImage();
+    });
+
+    // Open Service Detail
+    function openServiceDetail(serviceId, updateUrl = true) {
+      const service = SERVICES.find(s => s.id === serviceId);
       if (!service) return;
-      const lbImg = document.getElementById('lightboxImage');
-      lbImg.src = service.images[state.activeImageIndex];
-      lbImg.onerror = function () { this.onerror = null; this.src = FALLBACK_SVG; };
-      document.getElementById('lightboxCounter').textContent = `${state.activeImageIndex + 1} / ${service.images.length}`;
+
+      activeService = service;
+      currentImageIndex = 0;
+
+      detailBreadcrumbTitle.textContent = service.title;
+      detailCategory.textContent = service.categoryLabel;
+      detailTitle.textContent = service.title;
+      detailDescription.textContent = service.description;
+
+      if (service.features && service.features.length) {
+        detailFeaturesBlock.classList.remove('hidden');
+        detailFeaturesList.innerHTML = service.features.map(f => `
+          <li class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-600 dark:bg-indigo-400 mt-2 shrink-0"></span>
+            <span>${f}</span>
+          </li>
+        `).join('');
+      } else {
+        detailFeaturesBlock.classList.add('hidden');
+      }
+
+      if (service.highlight) {
+        detailHighlightBlock.classList.remove('hidden');
+        detailHighlightBlock.textContent = service.highlight;
+      } else {
+        detailHighlightBlock.classList.add('hidden');
+      }
+
+      updateGallery();
+      updatePageSEO(service);
+
+      homeView.classList.add('hidden');
+      serviceDetailView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (updateUrl) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('service', service.id);
+        window.history.pushState({ serviceId: service.id }, '', nextUrl);
+      }
+
+      if (window.lucide) lucide.createIcons();
     }
 
-    // Navigate back to Home
-    function goHome(sectionId = null) {
-      state.view = 'home';
-      state.activeServiceId = null;
-      closeLightbox();
+    // Back to Home
+    function showHome(sectionId = null, updateUrl = true) {
+      activeService = null;
+      serviceDetailView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      updatePageSEO(null);
 
-      document.getElementById('serviceDetailView').classList.add('hidden');
-      document.getElementById('homeView').classList.remove('hidden');
-
-      try {
-        if (window.location.hash.startsWith('#service/')) {
-          history.replaceState(null, '', '#');
-        }
-      } catch (e) {}
+      if (updateUrl) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.delete('service');
+        window.history.pushState({}, '', nextUrl.pathname + (sectionId ? `#${sectionId}` : ''));
+      }
 
       if (sectionId) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 40);
-        }
+        const target = document.getElementById(sectionId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
-    // Event Listeners
-    document.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      renderServicesGrid();
-
-      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-      document.getElementById('brandHomeBtn').addEventListener('click', () => goHome('hero'));
-      document.getElementById('backToHomeBtn').addEventListener('click', () => goHome('services'));
-      document.getElementById('exploreServicesBtn').addEventListener('click', () => {
-        document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // Nav links
-      document.querySelectorAll('[data-nav]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('mobileMenu').classList.add('hidden');
-          goHome(btn.dataset.nav);
-        });
-      });
-
-      // Mobile menu toggle
-      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-        document.getElementById('mobileMenu').classList.toggle('hidden');
-      });
-
-      // Category filter buttons
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => setFilter(btn.dataset.filter));
-      });
-
-      // Gallery controls
-      document.getElementById('galleryPrevBtn').addEventListener('click', () => stepGallery(-1));
-      document.getElementById('galleryNextBtn').addEventListener('click', () => stepGallery(1));
-      document.getElementById('detailMainImage').addEventListener('click', openLightbox);
-      document.getElementById('openLightboxBtn').addEventListener('click', openLightbox);
-
-      // Lightbox controls
-      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
-      document.getElementById('lightboxPrevBtn').addEventListener('click', () => stepGallery(-1));
-      document.getElementById('lightboxNextBtn').addEventListener('click', () => stepGallery(1));
-      document.getElementById('lightboxModal').addEventListener('click', (e) => {
-        if (e.target.id === 'lightboxModal') closeLightbox();
-      });
-
-      // Keyboard navigation
-      document.addEventListener('keydown', (e) => {
-        if (state.view !== 'service') return;
-        if (e.key === 'Escape' && state.lightboxOpen) closeLightbox();
-        if (e.key === 'ArrowLeft') stepGallery(1);
-        if (e.key === 'ArrowRight') stepGallery(-1);
-      });
-
-      // Hash routing support
-      const handleHash = () => {
-        const h = window.location.hash;
-        if (h.startsWith('#service/')) {
-          const id = h.replace('#service/', '');
-          if (SERVICES.some(s => s.id === id)) {
-            openServicePage(id, false);
-          }
-        }
-      };
-      window.addEventListener('hashchange', handleHash);
-      handleHash();
-
-      if (window.lucide) lucide.createIcons();
+    // Share Link Copy
+    copyShareLinkBtn.addEventListener('click', async () => {
+      if (!activeService) return;
+      const shareUrl = `${SITE_BASE_URL}s/${activeService.id}.html`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyShareLinkText.textContent = 'تم نسخ الرابط!';
+        setTimeout(() => { copyShareLinkText.textContent = 'نسخ رابط المشاركة'; }, 2000);
+      } catch {
+        prompt('انسخ رابط المشاركة:', shareUrl);
+      }
     });
+
+    // Navigation Listeners
+    document.getElementById('brandHomeBtn').addEventListener('click', () => showHome());
+    document.getElementById('backToHomeBtn').addEventListener('click', () => showHome('services'));
+    document.getElementById('exploreServicesBtn').addEventListener('click', () => {
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        showHome(btn.dataset.nav);
+      });
+    });
+
+    window.addEventListener('popstate', () => {
+      const id = new URLSearchParams(window.location.search).get('service');
+      if (id && SERVICES.some(s => s.id === id)) {
+        openServiceDetail(id, false);
+      } else {
+        showHome(null, false);
+      }
+    });
+
+    // Init
+    initTheme();
+    renderServices();
+
+    const initialServiceId = new URLSearchParams(window.location.search).get('service') || window.location.hash.replace('#', '');
+    if (initialServiceId && SERVICES.some(s => s.id === initialServiceId)) {
+      openServiceDetail(initialServiceId, false);
+    } else {
+      updatePageSEO(null);
+    }
+
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>
